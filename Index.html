@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Ganesh Chaturthi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Mukta', sans-serif;
+            overflow: hidden;
+            background-color: #ff9933; /* Saffron color as fallback */
+        }
+
+        /* Background Video */
+        #bg-video {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+        }
+
+        /* Overlay to make text readable */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        /* Welcome Screen (For Audio Autoplay Permission) */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9933, #e62e00);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+        }
+        .open-btn {
+            background: gold;
+            color: #b32400;
+            padding: 15px 40px;
+            font-size: 28px;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); box-shadow: 0 4px 25px rgba(255, 215, 0, 0.6); }
+            100% { transform: scale(1); }
+        }
+
+        /* Main Content Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            animation: fadeIn 2s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Texts */
+        .greeting-text {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #fff;
+            text-shadow: 1px 1px 3px #000;
+        }
+        .name-text {
+            font-size: 50px;
+            color: #ffd700;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px #000, 0 0 15px #ff4500;
+            text-transform: capitalize;
+            margin-bottom: 10px;
+            animation: slideUp 1s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .wish-title {
+            font-size: 35px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px #000;
+            margin-bottom: 20px;
+        }
+        .wish-message {
+            font-size: 20px;
+            max-width: 90%;
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px #000;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Input and Buttons */
+        .form-container {
+            margin-top: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 12px 20px;
+            border: 2px solid gold;
+            border-radius: 30px;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            margin-bottom: 15px;
+        }
+        input[type="text"]::placeholder {
+            color: #ddd;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+            width: 80%;
+        }
+        .share-btn {
+            background: #25d366;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+            animation: pulse 2s infinite;
+        }
+        .share-btn:hover { background: #1ebe5d; }
+    </style>
+</head>
+<body>
+
+    <!-- Audio & Video Files -->
+    <video id="bg-video" loop muted playsinline>
+        <source src="ganesh.mp4" type="video/mp4">
+    </video>
+    <audio id="bg-audio" loop>
+        <source src="ganesh.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Welcome Screen to bypass Audio Autoplay Block -->
+    <div id="welcome-screen" onclick="startMagic()">
+        <h2>🌺 Bappa Morya 🌺</h2>
+        <p style="margin: 15px 0; font-size: 18px;">Touch the button to open</p>
+        <button class="open-btn">Click Here 🕉️</button>
+    </div>
+
+    <!-- Background Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <div class="container" style="display: none;" id="main-content">
+        <div class="greeting-text">✨ Ki Taraf Se ✨</div>
+        <div class="name-text" id="display-name">Aapka Naam</div>
+        <div class="wish-title">Happy Ganesh Chaturthi! 🐘</div>
+        <div class="wish-message">
+            Vighnaharta aapke sabhi dukh har lein, aur aapki jholi mein dher saari khushiyan bhar dein.<br>
+            <b>Ganpati Bappa Morya!</b> 🌺🙏
+        </div>
+
+        <!-- Name Input & Share Box -->
+        <div class="form-container">
+            <input type="text" id="userName" placeholder="Yahan apna naam likhein..." autocomplete="off">
+            <button class="btn share-btn" onclick="shareOnWhatsApp()">
+                WhatsApp Par Bhejein 📤
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Check URL for Name Parameter (e.g. ?n=Rahul)
+        const urlParams = new URLSearchParams(window.location.search);
+        const nameInUrl = urlParams.get('n');
+
+        if (nameInUrl) {
+            document.getElementById('display-name').innerText = nameInUrl;
+        } else {
+            document.getElementById('display-name').innerText = "Koi Apna";
+        }
+
+        // 2. Start Magic (Play Video & Audio)
+        function startMagic() {
+            // Hide Welcome Screen
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'flex';
+
+            // Play Audio
+            const audio = document.getElementById('bg-audio');
+            audio.play().catch(error => console.log("Audio play failed:", error));
+
+            // Play Video
+            const video = document.getElementById('bg-video');
+            video.play().catch(error => console.log("Video play failed:", error));
+        }
+
+        // 3. Generate Link and Share on WhatsApp
+        function shareOnWhatsApp() {
+            const userNameInput = document.getElementById('userName').value.trim();
+            
+            if (userNameInput === "") {
+                alert("Kripya apna naam pehle box mein likhein!");
+                return;
+            }
+
+            // Get Current URL without parameters
+            const currentUrl = window.location.href.split('?')[0];
+            
+            // Create Shareable URL
+            const shareUrl = currentUrl + "?n=" + encodeURIComponent(userNameInput);
+
+            // WhatsApp Message Format
+            const whatsappMessage = `*${userNameInput}* ne aapke liye ek special surprise bheja hai! 🌺🐘\n\nGanpati Bappa ka aashirwad lene ke liye abhi is blue link par click karein:\n👇👇👇\n${shareUrl}`;
+
+            // Redirect to WhatsApp
+            window.location.href = "whatsapp://send?text=" + encodeURIComponent(whatsappMessage);
+        }
+    </script>
+
+</body>
+</html>
